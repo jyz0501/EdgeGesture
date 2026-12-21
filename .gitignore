@@ -10,4 +10,6 @@ app/release_mini/*
 app/release/*
 .externalNativeBuild
 *.class
-!app/omarea.jks
+# 签名凭据与 keystore 不得入库
+signing.properties
+*.jks

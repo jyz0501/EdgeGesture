@@ -365,10 +365,10 @@ public class AccessibilityServiceGesture extends AccessibilityService {
                         if (action != null && action.equals(getString(R.string.action_adb_process))) {
                             if (GlobalState.enhancedMode) {
                                 setResultCode(0);
-                                setResultData("Nice, The enhancement mode has been activated ^_^");
+                                setResultData(getString(R.string.enhancement_activated));
                             } else {
                                 setResultCode(5);
-                                setResultData("Unable to start enhanced mode >_<");
+                                setResultData(getString(R.string.enhancement_failed));
                             }
                         }
                         createPopupView(false);
@@ -498,11 +498,19 @@ public class AccessibilityServiceGesture extends AccessibilityService {
     public void onDestroy() {
         if (floatVitualTouchBar != null) {
             floatVitualTouchBar.removeGestureView();
+            floatVitualTouchBar = null;
         }
+
+        stopColorPolling();
 
         if (configChanged != null) {
             unregisterReceiver(configChanged);
             configChanged = null;
+        }
+
+        if (serviceDisable != null) {
+            unregisterReceiver(serviceDisable);
+            serviceDisable = null;
         }
 
         if (screenStateReceiver != null) {

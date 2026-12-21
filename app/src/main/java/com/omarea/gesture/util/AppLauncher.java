@@ -6,6 +6,7 @@ import android.content.Intent;
 import android.widget.Toast;
 
 import com.omarea.gesture.Gesture;
+import com.omarea.gesture.R;
 
 public class AppLauncher {
     public static boolean canLaunch(String appPackageName) {
@@ -32,7 +33,7 @@ public class AppLauncher {
     void startActivity(Context context, String targetApp) {
         Intent intent = getAppSwitchIntent(targetApp);
         if (intent == null) {
-            Gesture.toast("无法打开该应用", Toast.LENGTH_SHORT);
+            Gesture.toast(Gesture.context.getString(R.string.app_launch_failed), Toast.LENGTH_SHORT);
             return;
         }
         try {
@@ -45,7 +46,7 @@ public class AppLauncher {
     public void startActivity(Context context, String targetApp, ActivityOptions activityOptions) {
         Intent intent = getAppSwitchIntent(targetApp);
         if (intent == null) {
-            Gesture.toast("无法打开该应用", Toast.LENGTH_SHORT);
+            Gesture.toast(Gesture.context.getString(R.string.app_launch_failed), Toast.LENGTH_SHORT);
             return;
         }
         try {

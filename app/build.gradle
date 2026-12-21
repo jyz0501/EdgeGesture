@@ -1,13 +1,20 @@
 apply plugin: 'com.android.application'
 
+// 签名凭据从项目根目录的 signing.properties 读取（该文件已加入 .gitignore）
+def signingProperties = new Properties()
+def signingPropertiesFile = rootProject.file('signing.properties')
+if (signingPropertiesFile.exists()) {
+    signingProperties.load(new FileInputStream(signingPropertiesFile))
+}
+
 android {
     compileSdkVersion 29
     signingConfigs {
         omarea_Signing {
-            keyAlias 'omarea.com'
-            keyPassword 'asdf1234'
-            storeFile file('omarea.jks')
-            storePassword 'asdf1234'
+            keyAlias signingProperties.getProperty('keyAlias', '')
+            keyPassword signingProperties.getProperty('keyPassword', '')
+            storeFile file(signingProperties.getProperty('storeFile', 'omarea.jks'))
+            storePassword signingProperties.getProperty('storePassword', '')
         }
     }
     defaultConfig {
@@ -15,8 +22,8 @@ android {
         applicationId "com.omarea.gesture"
         minSdkVersion 21
         targetSdkVersion 29
-        versionCode 109
-        versionName "2.0.5"
+        versionCode 110
+        versionName "2.0.6"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
     buildTypes {

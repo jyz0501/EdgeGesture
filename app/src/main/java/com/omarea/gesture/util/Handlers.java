@@ -342,7 +342,7 @@ public class Handlers {
             }
             service.startActivity(intent);
         } catch (Exception ex) {
-            Gesture.toast("AppSwitch Exception >> " + ex.getMessage(), Toast.LENGTH_SHORT);
+            Gesture.toast(String.format(Gesture.context.getString(R.string.app_switch_exception), ex.getMessage()), Toast.LENGTH_SHORT);
         }
     }
 
@@ -369,7 +369,7 @@ public class Handlers {
                 // PendingIntent pendingIntent = PendingIntent.getActivity(service.getApplicationContext(), 0, intent, 0);
                 // pendingIntent.send();
             } catch (Exception ex) {
-                Gesture.toast("AppSwitch Exception >> " + ex.getMessage(), Toast.LENGTH_SHORT);
+                Gesture.toast(String.format(Gesture.context.getString(R.string.app_switch_exception), ex.getMessage()), Toast.LENGTH_SHORT);
             }
         }
     }

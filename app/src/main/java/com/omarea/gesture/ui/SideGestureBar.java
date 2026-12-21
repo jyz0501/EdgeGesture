@@ -83,7 +83,7 @@ public class SideGestureBar {
                 this.visualFeedbackView = setVisualFeedbackView(context);
             }
         } catch (Exception ex) {
-            Log.e(">>>>", "启动虚拟导航手势失败 " + ex.getMessage());
+            Log.e(">>>>", context.getString(R.string.start_gesture_failed, ex.getMessage()));
             Gesture.toast(context.getString(R.string.start_gesture_failed, ex.getMessage()), Toast.LENGTH_LONG);
             // throw  ex;
         }

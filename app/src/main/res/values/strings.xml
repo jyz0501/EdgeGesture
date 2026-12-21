@@ -150,4 +150,8 @@
     <string name="filter_screenshot_missing">[Normal screenshot] is a feature of my other app (Screen Filter). It looks like you are not using it.</string>
     <string name="start_gesture_failed">Failed to start navigation gestures:&#10;%1$s</string>
     <string name="gesture_paused_hint">Edge gestures will be paused for 5 s~</string>
+    <string name="app_launch_failed">Unable to open this app</string>
+    <string name="app_switch_exception">App switch error: %1$s</string>
+    <string name="enhancement_activated">Nice, the enhancement mode has been activated ^_^</string>
+    <string name="enhancement_failed">Unable to start enhanced mode &gt;_&lt;</string>
 </resources>

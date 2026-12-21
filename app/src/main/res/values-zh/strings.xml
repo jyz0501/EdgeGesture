@@ -146,4 +146,8 @@
     <string name="filter_screenshot_missing">[正常截图]是我另一款软件(屏幕滤镜)的功能，你似乎并没有在使用那款软件！</string>
     <string name="start_gesture_failed">启动虚拟导航手势失败！&#10;%1$s</string>
     <string name="gesture_paused_hint">边缘手势将停用5秒~</string>
+    <string name="app_launch_failed">无法打开该应用</string>
+    <string name="app_switch_exception">应用切换异常：%1$s</string>
+    <string name="enhancement_activated">增强模式已激活 ^_^</string>
+    <string name="enhancement_failed">无法启动增强模式 &gt;_&lt;</string>
 </resources>

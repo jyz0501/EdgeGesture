@@ -12,7 +12,6 @@ import java.net.URLConnection;
 import java.net.URLEncoder;
 
 public class RemoteAPI {
-    private final static Object networkWaitLock = new Object();
     private static String host = "http://localhost:8906/";
 
     public static boolean isOnline() {
@@ -21,7 +20,11 @@ public class RemoteAPI {
     }
 
     public static String[] getRecents() {
-        return loadContent((Build.VERSION.SDK_INT <= Build.VERSION_CODES.P) ? "recent-9" : "recent-10").split("\n");
+        String result = loadContent((Build.VERSION.SDK_INT <= Build.VERSION_CODES.P) ? "recent-9" : "recent-10");
+        if (result == null || result.isEmpty()) {
+            return new String[0];
+        }
+        return result.split("\n");
     }
 
     public static int getBarAutoColor(boolean delayScreenCap) {
@@ -52,54 +55,55 @@ public class RemoteAPI {
     }
 
     private static String loadContent(final String api) {
-        final String[] result = {""};
+        return loadUrl(host + api);
+    }
+
+    /**
+     * 同步发起一次网络请求，最多等待 5 秒。
+     * 每次调用使用独立的锁对象，避免并发请求之间互相串扰；
+     * 用完成标志配合 wait 循环，防止工作线程先完成导致通知丢失而白等超时。
+     */
+    private static String loadUrl(final String urlString) {
+        final Object lock = new Object();
+        final boolean[] completed = {false};
+        final String[] result = {null};
         new Thread(new Runnable() {
             @Override
             public void run() {
-                synchronized (networkWaitLock) {
-                    try {
-                        URL url = new URL(host + api);
-                        result[0] = readResponse(url.openConnection());
-                    } catch (Exception ignored) {
-                    } finally {
-                        networkWaitLock.notify();
+                try {
+                    URL url = new URL(urlString);
+                    result[0] = readResponse(url.openConnection());
+                } catch (Exception ignored) {
+                } finally {
+                    synchronized (lock) {
+                        completed[0] = true;
+                        lock.notifyAll();
                     }
                 }
             }
         }).start();
-        try {
-            synchronized (networkWaitLock) {
-                networkWaitLock.wait(5000);
+
+        synchronized (lock) {
+            long deadline = System.currentTimeMillis() + 5000;
+            while (!completed[0]) {
+                long remaining = deadline - System.currentTimeMillis();
+                if (remaining <= 0) {
+                    break;
+                }
+                try {
+                    lock.wait(remaining);
+                } catch (InterruptedException ignored) {
+                    Thread.currentThread().interrupt();
+                    break;
+                }
             }
-        } catch (Exception ignored) {
         }
         return result[0];
     }
 
     public static String getColorPollingApps() {
-        final String[] results = {""};
-        new Thread(new Runnable() {
-            @Override
-            public void run() {
-                synchronized (networkWaitLock) {
-                    try {
-                        URL url = new URL("https://vtools.oss-cn-beijing.aliyuncs.com/EdgeGesture/color-polling-apps.txt");
-                        results[0] = readResponse(url.openConnection());
-                    } catch (Exception ignored) {
-                    } finally {
-                        networkWaitLock.notify();
-                    }
-                }
-            }
-        }).start();
-        try {
-            synchronized (networkWaitLock) {
-                networkWaitLock.wait(5000);
-            }
-        } catch (Exception ignored) {
-        }
-
-        return results[0];
+        String result = loadUrl("https://vtools.oss-cn-beijing.aliyuncs.com/EdgeGesture/color-polling-apps.txt");
+        return (result == null || result.isEmpty()) ? null : result;
     }
 
     private static String readResponse(URLConnection connection) {
