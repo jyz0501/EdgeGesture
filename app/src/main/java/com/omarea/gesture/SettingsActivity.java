@@ -86,15 +86,15 @@ public class SettingsActivity extends Activity {
             final TabHost tabHost = findViewById(R.id.main_tabhost);
             tabHost.setup();
             tabHost.addTab(tabHost.newTabSpec("Basic")
-                    .setContent(R.id.main_tab_0).setIndicator(tabIndicator("开关")));
+                    .setContent(R.id.main_tab_0).setIndicator(tabIndicator(getString(R.string.tab_switch))));
             tabHost.addTab(tabHost.newTabSpec("WhiteBar")
-                    .setContent(R.id.main_tab_1).setIndicator(tabIndicator("小横条手势")));
+                    .setContent(R.id.main_tab_1).setIndicator(tabIndicator(getString(R.string.tab_white_bar))));
             tabHost.addTab(tabHost.newTabSpec("Edge")
-                    .setContent(R.id.main_tab_2).setIndicator(tabIndicator("三边手势")));
+                    .setContent(R.id.main_tab_2).setIndicator(tabIndicator(getString(R.string.tab_edge))));
             tabHost.addTab(tabHost.newTabSpec("ThreeSection")
-                    .setContent(R.id.main_tab_3).setIndicator(tabIndicator("底边三段式")));
+                    .setContent(R.id.main_tab_3).setIndicator(tabIndicator(getString(R.string.tab_three_section))));
             tabHost.addTab(tabHost.newTabSpec("Other")
-                    .setContent(R.id.main_tab_4).setIndicator(tabIndicator("其他设置")));
+                    .setContent(R.id.main_tab_4).setIndicator(tabIndicator(getString(R.string.tab_other_settings))));
 
             getFragmentManager().beginTransaction()
                     .replace(R.id.main_tab_0, new FragmentBasic()).commit();

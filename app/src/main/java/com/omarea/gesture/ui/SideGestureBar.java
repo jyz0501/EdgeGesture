@@ -84,7 +84,7 @@ public class SideGestureBar {
             }
         } catch (Exception ex) {
             Log.e(">>>>", "启动虚拟导航手势失败 " + ex.getMessage());
-            Gesture.toast("启动虚拟导航手势失败！\n" + ex.getMessage(), Toast.LENGTH_LONG);
+            Gesture.toast(context.getString(R.string.start_gesture_failed, ex.getMessage()), Toast.LENGTH_LONG);
             // throw  ex;
         }
     }
@@ -363,7 +363,7 @@ public class SideGestureBar {
                 params.flags = LayoutParams.FLAG_NOT_TOUCH_MODAL | LayoutParams.FLAG_NOT_FOCUSABLE | LayoutParams.FLAG_FULLSCREEN | LayoutParams.FLAG_LAYOUT_IN_SCREEN | LayoutParams.FLAG_LAYOUT_NO_LIMITS | LayoutParams.FLAG_NOT_TOUCHABLE | WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH;
                 mWindowManager.updateViewLayout(view, params);
 
-                Toast.makeText(context, "边缘手势将停用5秒~", Toast.LENGTH_SHORT).show();
+                Toast.makeText(context, context.getString(R.string.gesture_paused_hint), Toast.LENGTH_SHORT).show();
 
                 view.setOnTouchListener(new View.OnTouchListener() {
                     private final long startTime = System.currentTimeMillis();
@@ -441,7 +441,7 @@ public class SideGestureBar {
                 params.flags = LayoutParams.FLAG_NOT_TOUCH_MODAL | LayoutParams.FLAG_NOT_FOCUSABLE | LayoutParams.FLAG_FULLSCREEN | LayoutParams.FLAG_LAYOUT_IN_SCREEN | LayoutParams.FLAG_LAYOUT_NO_LIMITS | LayoutParams.FLAG_NOT_TOUCHABLE | WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH;
                 mWindowManager.updateViewLayout(view, params);
 
-                Toast.makeText(context, "边缘手势将停用5秒~", Toast.LENGTH_SHORT).show();
+                Toast.makeText(context, context.getString(R.string.gesture_paused_hint), Toast.LENGTH_SHORT).show();
 
                 view.setOnTouchListener(new View.OnTouchListener() {
                     private final long startTime = System.currentTimeMillis();

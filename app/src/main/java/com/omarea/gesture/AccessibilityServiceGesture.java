@@ -358,7 +358,7 @@ public class AccessibilityServiceGesture extends AccessibilityService {
                     if (action != null && action.equals(getString(R.string.app_switch_changed))) {
                         if (recents != null) {
                             recents.clear();
-                            Gesture.toast("OK！", Toast.LENGTH_SHORT);
+                            Gesture.toast(getString(R.string.ok), Toast.LENGTH_SHORT);
                         }
                     } else {
                         new AdbProcessExtractor().updateAdbProcessState(context, false);

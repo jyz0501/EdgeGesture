@@ -101,6 +101,12 @@ public class Recents {
         return this.recents.size() > 1;
     }
 
+    int size() {
+        synchronized (recents) {
+            return recents.size();
+        }
+    }
+
     String getCurrent() {
         return currentTop;
     }

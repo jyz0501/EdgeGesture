@@ -11,12 +11,12 @@ android {
         }
     }
     defaultConfig {
-        resConfigs "zh"
+        resConfigs "en", "zh"
         applicationId "com.omarea.gesture"
         minSdkVersion 21
         targetSdkVersion 29
-        versionCode 108
-        versionName "2.0.4"
+        versionCode 109
+        versionName "2.0.5"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
     buildTypes {

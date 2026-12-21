@@ -53,7 +53,7 @@
                 <TextView
                     style="@style/setting_label4em"
                     android:minWidth="80dp"
-                    android:text="向左滑动" />
+                    android:text="@string/swipe_left" />
 
                 <Button
                     android:id="@+id/ios_bar_slide_left"
@@ -62,7 +62,7 @@
 
                 <TextView
                     style="@style/setting_label4em"
-                    android:text="向右滑动" />
+                    android:text="@string/swipe_right" />
 
                 <Button
                     android:id="@+id/ios_bar_slide_right"
@@ -78,7 +78,7 @@
 
                 <TextView
                     style="@style/setting_label4em"
-                    android:text="向上滑动" />
+                    android:text="@string/swipe_up" />
 
                 <Button
                     android:id="@+id/ios_bar_slide_up"
@@ -87,7 +87,7 @@
 
                 <TextView
                     style="@style/setting_label4em"
-                    android:text="上滑悬停" />
+                    android:text="@string/swipe_up_hover" />
 
                 <Button
                     android:id="@+id/ios_bar_slide_up_hover"
@@ -103,7 +103,7 @@
 
                 <TextView
                     style="@style/setting_label4em"
-                    android:text="轻触" />
+                    android:text="@string/touch" />
 
                 <Button
                     android:id="@+id/ios_bar_touch"
@@ -112,7 +112,7 @@
 
                 <TextView
                     style="@style/setting_label4em"
-                    android:text="长按" />
+                    android:text="@string/long_press" />
 
                 <Button
                     android:id="@+id/ios_bar_press"
@@ -132,7 +132,7 @@
                 style="@style/card_title"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="横屏" />
+                android:text="@string/landscape" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -144,7 +144,7 @@
                 <TextView
                     style="@style/setting_label"
                     android:layout_height="wrap_content"
-                    android:text="宽度/颜色" />
+                    android:text="@string/width_color" />
 
                 <SeekBar
                     android:id="@+id/ios_bar_width_landscape"
@@ -171,7 +171,7 @@
                 <TextView
                     style="@style/setting_label"
                     android:layout_height="wrap_content"
-                    android:text="淡出不透明度" />
+                    android:text="@string/fade_out_opacity" />
 
                 <SeekBar
                     android:id="@+id/ios_bar_alpha_fadeout_landscape"
@@ -200,7 +200,7 @@
                 <TextView
                     style="@style/setting_label"
                     android:layout_height="wrap_content"
-                    android:text="底部间距" />
+                    android:text="@string/bottom_margin" />
 
                 <SeekBar
                     android:id="@+id/ios_bar_margin_bottom_landscape"
@@ -226,7 +226,7 @@
                 style="@style/card_title"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="竖屏" />
+                android:text="@string/portrait" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -238,7 +238,7 @@
                 <TextView
                     style="@style/setting_label"
                     android:layout_height="wrap_content"
-                    android:text="宽度/颜色" />
+                    android:text="@string/width_color" />
 
                 <SeekBar
                     android:id="@+id/ios_bar_width_portrait"
@@ -266,7 +266,7 @@
                 <TextView
                     style="@style/setting_label"
                     android:layout_height="wrap_content"
-                    android:text="淡出不透明度" />
+                    android:text="@string/fade_out_opacity" />
 
                 <SeekBar
                     android:id="@+id/ios_bar_alpha_fadeout_portrait"
@@ -295,7 +295,7 @@
                 <TextView
                     style="@style/setting_label"
                     android:layout_height="wrap_content"
-                    android:text="底部间距" />
+                    android:text="@string/bottom_margin" />
 
                 <SeekBar
                     android:id="@+id/ios_bar_margin_bottom_portrait"
@@ -320,7 +320,7 @@
                 style="@style/card_title"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="通用" />
+                android:text="@string/general" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -332,7 +332,7 @@
                 <TextView
                     style="@style/setting_label"
                     android:layout_height="wrap_content"
-                    android:text="阴影效果" />
+                    android:text="@string/shadow_effect" />
 
                 <SeekBar
                     android:id="@+id/ios_bar_size_shadow"
@@ -360,7 +360,7 @@
                 <TextView
                     style="@style/setting_label"
                     android:layout_height="wrap_content"
-                    android:text="描边效果" />
+                    android:text="@string/stroke_effect" />
 
                 <SeekBar
                     android:id="@+id/ios_bar_size_stroke"
@@ -389,7 +389,7 @@
                 <TextView
                     style="@style/setting_label"
                     android:layout_height="wrap_content"
-                    android:text="线条粗细" />
+                    android:text="@string/line_thickness" />
 
                 <SeekBar
                     android:id="@+id/ios_bar_height"
@@ -422,7 +422,7 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_vertical"
                     android:layout_weight="1"
-                    android:text="锁屏时隐藏" />
+                    android:text="@string/hide_on_lock_screen" />
 
                 <Switch
                     android:id="@+id/ios_bar_lock_hide"
@@ -442,7 +442,7 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_vertical"
                     android:layout_weight="1"
-                    android:text="连续切换" />
+                    android:text="@string/continuous_switch" />
 
                 <Switch
                     android:id="@+id/ios_bar_consecutive"
@@ -452,7 +452,7 @@
 
             <TextView
                 style="@style/switch_desc"
-                android:text="通过左右滑动切换应用时，悬停可连续切换" />
+                android:text="@string/continuous_switch_desc" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -471,7 +471,7 @@
                         android:layout_height="wrap_content"
                         android:layout_gravity="center_vertical"
                         android:layout_weight="1"
-                        android:text="避免遮挡输入法" />
+                        android:text="@string/avoid_keyboard" />
 
                     <Switch
                         android:id="@+id/ios_input_avoid"
@@ -497,7 +497,7 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_vertical"
                     android:layout_weight="1"
-                    android:text="自动变色" />
+                    android:text="@string/auto_color" />
 
                 <Switch
                     android:id="@+id/ios_bar_auto_color_root"
@@ -510,7 +510,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_weight="@null"
-                android:text="根据界面内容自动反色，需激活增强模式" />
+                android:text="@string/auto_color_desc" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -524,7 +524,7 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_vertical"
                     android:layout_weight="1"
-                    android:text="随电量调整颜色" />
+                    android:text="@string/battery_color" />
 
                 <Switch
                     android:id="@+id/ios_bar_pop_battery"

@@ -8,8 +8,21 @@ import android.widget.Toast;
 import com.omarea.gesture.Gesture;
 
 public class AppLauncher {
+    public static boolean canLaunch(String appPackageName) {
+        if (appPackageName == null || Gesture.context == null) {
+            return false;
+        }
+        return Gesture.context.getPackageManager().getLaunchIntentForPackage(appPackageName) != null;
+    }
+
     Intent getAppSwitchIntent(String appPackageName) {
+        if (Gesture.context == null) {
+            return null;
+        }
         Intent i = Gesture.context.getPackageManager().getLaunchIntentForPackage(appPackageName);
+        if (i == null) {
+            return null;
+        }
         i.setFlags((i.getFlags() & ~Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED) | Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_ANIMATION);
         i.addFlags(Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY);
         i.setPackage(null);
@@ -17,14 +30,28 @@ public class AppLauncher {
     }
 
     void startActivity(Context context, String targetApp) {
+        Intent intent = getAppSwitchIntent(targetApp);
+        if (intent == null) {
+            Gesture.toast("无法打开该应用", Toast.LENGTH_SHORT);
+            return;
+        }
         try {
-            context.startActivity(getAppSwitchIntent(targetApp));
+            context.startActivity(intent);
         } catch (Exception ex) {
             Gesture.toast("" + ex.getMessage(), Toast.LENGTH_SHORT);
         }
     }
 
     public void startActivity(Context context, String targetApp, ActivityOptions activityOptions) {
-        context.startActivity(getAppSwitchIntent(targetApp), activityOptions.toBundle());
+        Intent intent = getAppSwitchIntent(targetApp);
+        if (intent == null) {
+            Gesture.toast("无法打开该应用", Toast.LENGTH_SHORT);
+            return;
+        }
+        try {
+            context.startActivity(intent, activityOptions.toBundle());
+        } catch (Exception ex) {
+            Gesture.toast("" + ex.getMessage(), Toast.LENGTH_SHORT);
+        }
     }
 }

@@ -104,11 +104,11 @@
 
                 <TextView
                     style="@style/setting_label4em"
-                    android:text="左侧" />
+                    android:text="@string/section_left" />
 
                 <TextView
                     style="@style/inline_label"
-                    android:text="[上滑]" />
+                    android:text="@string/swipe_up_label" />
 
                 <Button
                     android:id="@+id/three_section_left_slide"
@@ -116,7 +116,7 @@
 
                 <TextView
                     style="@style/inline_label"
-                    android:text="[悬停]" />
+                    android:text="@string/hover_label" />
 
                 <Button
                     android:id="@+id/three_section_left_hover"
@@ -132,11 +132,11 @@
                 <TextView
 
                     style="@style/setting_label4em"
-                    android:text="中间" />
+                    android:text="@string/section_center" />
 
                 <TextView
                     style="@style/inline_label"
-                    android:text="[上滑]" />
+                    android:text="@string/swipe_up_label" />
 
                 <Button
                     android:id="@+id/three_section_center_slide"
@@ -144,7 +144,7 @@
 
                 <TextView
                     style="@style/inline_label"
-                    android:text="[悬停]" />
+                    android:text="@string/hover_label" />
 
                 <Button
                     android:id="@+id/three_section_center_hover"
@@ -160,12 +160,12 @@
                 <TextView
 
                     style="@style/setting_label4em"
-                    android:text="右侧"
+                    android:text="@string/section_right"
                     android:textColor="?android:textColorPrimary" />
 
                 <TextView
                     style="@style/inline_label"
-                    android:text="[上滑]" />
+                    android:text="@string/swipe_up_label" />
 
                 <Button
                     android:id="@+id/three_section_right_slide"
@@ -173,7 +173,7 @@
 
                 <TextView
                     style="@style/inline_label"
-                    android:text="[悬停]" />
+                    android:text="@string/hover_label" />
 
                 <Button
                     android:id="@+id/three_section_right_hover"
@@ -186,7 +186,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:padding="16dp"
-            android:text="注意：“三段式手势”、“底边手势”、“小横条手势”并没有做共存优化！" />
+            android:text="@string/three_section_coexist_warning" />
     </LinearLayout>
 
 </ScrollView>

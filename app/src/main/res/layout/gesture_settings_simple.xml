@@ -93,7 +93,7 @@
                 <TextView
 
                     style="@style/setting_label4em"
-                    android:text="向上滑动" />
+                    android:text="@string/swipe_up" />
 
                 <Button
                     android:id="@+id/tap_bottom"
@@ -103,7 +103,7 @@
                 <TextView
 
                     style="@style/setting_label4em"
-                    android:text="上滑悬停" />
+                    android:text="@string/swipe_up_hover" />
 
                 <Button
                     android:id="@+id/hover_bottom"
@@ -151,7 +151,7 @@
                 <TextView
 
                     style="@style/setting_label4em"
-                    android:text="热区高度" />
+                    android:text="@string/bottom_hot_area_height" />
 
                 <SeekBar
                     android:id="@+id/bar_height_left"
@@ -173,7 +173,7 @@
                 <TextView
 
                     style="@style/setting_label4em"
-                    android:text="向右滑动" />
+                    android:text="@string/swipe_right" />
 
                 <Button
                     android:id="@+id/tap_left"
@@ -183,7 +183,7 @@
                 <TextView
 
                     style="@style/setting_label4em"
-                    android:text="右滑悬停" />
+                    android:text="@string/swipe_right_hover" />
 
                 <Button
                     android:id="@+id/hover_left"
@@ -234,7 +234,7 @@
                 <TextView
 
                     style="@style/setting_label4em"
-                    android:text="热区高度" />
+                    android:text="@string/bottom_hot_area_height" />
 
                 <SeekBar
                     android:id="@+id/bar_height_right"
@@ -256,7 +256,7 @@
                 <TextView
 
                     style="@style/setting_label4em"
-                    android:text="向左滑动" />
+                    android:text="@string/swipe_left" />
 
                 <Button
                     android:id="@+id/tap_right"
@@ -266,7 +266,7 @@
                 <TextView
 
                     style="@style/setting_label4em"
-                    android:text="左滑悬停" />
+                    android:text="@string/swipe_left_hover" />
 
                 <Button
                     android:id="@+id/hover_right"
@@ -282,7 +282,7 @@
 
             <TextView
                 style="@style/card_title"
-                android:text="基本外观" />
+                android:text="@string/basic_appearance" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -293,7 +293,7 @@
                 <TextView
 
                     style="@style/setting_label"
-                    android:text="大小/颜色" />
+                    android:text="@string/size_color" />
 
                 <SeekBar
                     android:id="@+id/edge_side_width"

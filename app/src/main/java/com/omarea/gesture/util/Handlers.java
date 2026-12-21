@@ -47,34 +47,34 @@ public class Handlers {
     final public static int OMAREA_FILTER_SCREENSHOT = 1100000;
     private static final boolean isXiaomi = Build.MANUFACTURER.toLowerCase().equals("xiaomi") && (Build.BRAND.toLowerCase().equals("xiaomi") || Build.BRAND.toLowerCase().equals("redmi"));
     private final static ArrayList<ActionModel> options = new ArrayList<ActionModel>() {{
-        add(new ActionModel(GLOBAL_ACTION_NONE, "无"));
-        add(new ActionModel(GLOBAL_ACTION_BACK, "返回键"));
-        add(new ActionModel(GLOBAL_ACTION_HOME, "Home键"));
-        add(new ActionModel(GLOBAL_ACTION_RECENTS, "任务键"));
-        add(new ActionModel(GLOBAL_ACTION_NOTIFICATIONS, "下拉通知"));
-        add(new ActionModel(GLOBAL_ACTION_QUICK_SETTINGS, "快捷面板"));
-        add(new ActionModel(GLOBAL_ACTION_POWER_DIALOG, "电源菜单"));
-        add(new ActionModel(VITUAL_ACTION_PREV_APP, "上个应用"));
-        add(new ActionModel(VITUAL_ACTION_NEXT_APP, "下个应用"));
+        add(new ActionModel(GLOBAL_ACTION_NONE, Gesture.context.getString(R.string.action_none)));
+        add(new ActionModel(GLOBAL_ACTION_BACK, Gesture.context.getString(R.string.action_back)));
+        add(new ActionModel(GLOBAL_ACTION_HOME, Gesture.context.getString(R.string.action_home)));
+        add(new ActionModel(GLOBAL_ACTION_RECENTS, Gesture.context.getString(R.string.action_recents)));
+        add(new ActionModel(GLOBAL_ACTION_NOTIFICATIONS, Gesture.context.getString(R.string.action_notifications)));
+        add(new ActionModel(GLOBAL_ACTION_QUICK_SETTINGS, Gesture.context.getString(R.string.action_quick_settings)));
+        add(new ActionModel(GLOBAL_ACTION_POWER_DIALOG, Gesture.context.getString(R.string.action_power_dialog)));
+        add(new ActionModel(VITUAL_ACTION_PREV_APP, Gesture.context.getString(R.string.action_prev_app)));
+        add(new ActionModel(VITUAL_ACTION_NEXT_APP, Gesture.context.getString(R.string.action_next_app)));
 
         if (Build.VERSION.SDK_INT > 23) {
-            add(new ActionModel(GLOBAL_ACTION_TOGGLE_SPLIT_SCREEN, "分屏"));
-            add(new ActionModel(VITUAL_ACTION_SWITCH_APP, "上个应用[模拟任务键双击]"));
-            add(new ActionModel(VITUAL_ACTION_FORM, "窗口化当前应用[试验]"));
+            add(new ActionModel(GLOBAL_ACTION_TOGGLE_SPLIT_SCREEN, Gesture.context.getString(R.string.action_split_screen)));
+            add(new ActionModel(VITUAL_ACTION_SWITCH_APP, Gesture.context.getString(R.string.action_switch_app)));
+            add(new ActionModel(VITUAL_ACTION_FORM, Gesture.context.getString(R.string.action_windowed_app)));
         }
 
         if (Build.VERSION.SDK_INT > 27) {
-            add(new ActionModel(GLOBAL_ACTION_LOCK_SCREEN, "锁屏"));
-            add(new ActionModel(GLOBAL_ACTION_TAKE_SCREENSHOT, "屏幕截图"));
+            add(new ActionModel(GLOBAL_ACTION_LOCK_SCREEN, Gesture.context.getString(R.string.action_lock_screen)));
+            add(new ActionModel(GLOBAL_ACTION_TAKE_SCREENSHOT, Gesture.context.getString(R.string.action_screenshot)));
         }
 
-        add(new ActionModel(CUSTOM_ACTION_APP, "打开应用 > "));
+        add(new ActionModel(CUSTOM_ACTION_APP, Gesture.context.getString(R.string.action_open_app)));
         if (Build.VERSION.SDK_INT > 23) {
-            add(new ActionModel(CUSTOM_ACTION_APP_WINDOW, "以小窗口打开应用[试验]  > "));
+            add(new ActionModel(CUSTOM_ACTION_APP_WINDOW, Gesture.context.getString(R.string.action_open_app_window)));
         }
-        add(new ActionModel(CUSTOM_ACTION_SHELL, "运行脚本 > "));
-        add(new ActionModel(CUSTOM_ACTION_QUICK, "常用应用 > "));
-        add(new ActionModel(OMAREA_FILTER_SCREENSHOT, "屏幕滤镜-正常截图"));
+        add(new ActionModel(CUSTOM_ACTION_SHELL, Gesture.context.getString(R.string.action_run_script)));
+        add(new ActionModel(CUSTOM_ACTION_QUICK, Gesture.context.getString(R.string.action_quick_apps)));
+        add(new ActionModel(OMAREA_FILTER_SCREENSHOT, Gesture.context.getString(R.string.action_filter_screenshot)));
     }};
     private static SharedPreferences configEx;
     private static boolean isMiui12 = new SystemProperty().isMiui12();
@@ -191,7 +191,7 @@ public class Handlers {
             intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
             accessibilityServiceGesture.startActivity(intent);
         } catch (Exception ex) {
-            Gesture.toast("[正常截图]是我另一款软件(屏幕滤镜)的功能，你似乎并没有在使用那款软件！", Toast.LENGTH_LONG);
+            Gesture.toast(Gesture.context.getString(R.string.filter_screenshot_missing), Toast.LENGTH_LONG);
         }
     }
 
@@ -201,10 +201,24 @@ public class Handlers {
 
     private static Intent getAppSwitchIntent(String appPackageName) {
         Intent i = Gesture.context.getPackageManager().getLaunchIntentForPackage(appPackageName);
+        if (i == null) {
+            return null;
+        }
         i.setFlags((i.getFlags() & ~Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED) | Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_ANIMATION);
         i.addFlags(Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY);
         i.setPackage(null);
         return i;
+    }
+
+    private static String findLaunchableApp(AccessibilityServiceGesture service, String targetApp, boolean previous) {
+        int size = service.recents.size();
+        for (int i = 0; targetApp != null && i < size; i++) {
+            if (AppLauncher.canLaunch(targetApp)) {
+                return targetApp;
+            }
+            targetApp = previous ? service.recents.movePrevious() : service.recents.moveNext();
+        }
+        return null;
     }
 
     private static void lowPowerModeAppSwitch(final AccessibilityServiceGesture service, final int action) {
@@ -215,7 +229,7 @@ public class Handlers {
             }
             case VITUAL_ACTION_NEXT_APP: {
                 updateRecent(service);
-                String targetApp = service.recents.moveNext();
+                String targetApp = findLaunchableApp(service, service.recents.moveNext(), false);
                 if (targetApp != null) {
                     new AppLauncher().startActivity(service, targetApp);
                 } else {
@@ -228,7 +242,7 @@ public class Handlers {
                 break;
             }
             case VITUAL_ACTION_PREV_APP: {
-                String targetApp = service.recents.movePrevious();
+                String targetApp = findLaunchableApp(service, service.recents.movePrevious(), true);
                 if (targetApp != null) {
                     new AppLauncher().startActivity(service, targetApp);
                 } else {
@@ -285,7 +299,7 @@ public class Handlers {
                 case VITUAL_ACTION_NEXT_APP: {
                     updateRecent(service);
                     if (action == VITUAL_ACTION_PREV_APP) {
-                        String targetApp = service.recents.movePrevious();
+                        String targetApp = findLaunchableApp(service, service.recents.movePrevious(), true);
                         if (targetApp != null) {
                             // Log.d(">>>>", targetApp);
                             intent.putExtra("prev", targetApp);
@@ -298,7 +312,7 @@ public class Handlers {
                             return;
                         }
                     } else {
-                        String targetApp = service.recents.moveNext();
+                        String targetApp = findLaunchableApp(service, service.recents.moveNext(), false);
                         if (targetApp != null) {
                             // Log.d(">>>>", targetApp);
                             intent.putExtra("next", targetApp);
@@ -384,8 +398,8 @@ public class Handlers {
         ArrayList<ActionModel> items = new ArrayList<ActionModel>(){{
             addAll(options);
             if (isXiaomi && GlobalState.enhancedMode) {
-                add(new ActionModel(VITUAL_ACTION_MI_HANDY_MODE_1, "单手模式-左"));
-                add(new ActionModel(VITUAL_ACTION_MI_HANDY_MODE_2, "单手模式-右"));
+                add(new ActionModel(VITUAL_ACTION_MI_HANDY_MODE_1, Gesture.context.getString(R.string.action_one_hand_left)));
+                add(new ActionModel(VITUAL_ACTION_MI_HANDY_MODE_2, Gesture.context.getString(R.string.action_one_hand_right)));
             }
         }};
         return items.toArray(new ActionModel[0]);

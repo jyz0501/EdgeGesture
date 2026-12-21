@@ -74,7 +74,7 @@ public class FragmentBasic extends FragmentSettingsBase {
                     }
                 } else if (enableAccessibilityService()) {
                     config.edit().putBoolean(SpfConfig.AUTO_START, true).apply();
-                    Gesture.toast("已启用" + getString(R.string.app_name), Toast.LENGTH_SHORT);
+                    Gesture.toast(getString(R.string.enabled_app, getString(R.string.app_name)), Toast.LENGTH_SHORT);
                     v.postDelayed(new Runnable() {
                         @Override
                         public void run() {
@@ -134,14 +134,14 @@ public class FragmentBasic extends FragmentSettingsBase {
 
                 GlobalState.enhancedMode = RemoteAPI.isOnline();
                 if (GlobalState.enhancedMode) {
-                    Gesture.toast("别点啦！增强模式已经好了", Toast.LENGTH_SHORT);
+                    Gesture.toast(getString(R.string.enhanced_mode_ready), Toast.LENGTH_SHORT);
                     updateView();
                 } else {
                     String shell = new AdbProcessExtractor().extract(activity);
                     if (shell != null) {
                         new EnhancedModeGuide().show(activity, shell);
                     } else {
-                        Gesture.toast("无法提取外接程序文件", Toast.LENGTH_SHORT);
+                        Gesture.toast(getString(R.string.extract_failed), Toast.LENGTH_SHORT);
                     }
                 }
             }
