@@ -129,7 +129,7 @@ public class SpfConfig {
     public static final String ROOT = "root"; // ROOT增强
     public static final Boolean ROOT_DEFAULT = false;
     public static final String THREE_SECTION_WIDTH = "THREE_SECTION_WIDTH";
-    public static final int THREE_SECTION_WIDTH_DEFAULT = 100;
+    public static final int THREE_SECTION_WIDTH_DEFAULT = 50;
     public static final String THREE_SECTION_HEIGHT = "THREE_SECTION_HEIGHT";
     public static final int THREE_SECTION_HEIGHT_DEFAULT = 9; // ?dp
     public static final String THREE_SECTION_COLOR = "THREE_SECTION_COLOR";
